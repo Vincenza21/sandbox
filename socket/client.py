@@ -8,11 +8,12 @@ remote_ip = '127.0.0.1'
 remote_port = 8888
 s.connect((remote_ip, remote_port)) #parametri
 
-msg = input('>> ').strip()
-while(msg != 'end'):
+while True: #ciclo infinito
     #3. Invio messaggio
-    s.sendall(msg.encode()) #per codificare (encode)
     msg = input('>> ').strip()
+    s.sendall(msg.encode()) #per codificare (encode)
+    if msg == "end":
+        break
 
 #5. Chiusura del socket
 s.close #chiude la connessione
