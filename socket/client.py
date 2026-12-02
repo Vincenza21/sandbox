@@ -1,19 +1,20 @@
+#Client
 import socket
 
-#1. Creazione della socket
+# 1. Creazione della socket
 s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 
-#2. Connessione al server remoto
-remote_ip = '127.0.0.1' 
-remote_port = 8888
-s.connect((remote_ip, remote_port)) #parametri
+# 2. Connessione al server remoto
+remote_ip = '127.0.0.1'
+remote_port = 8000
+s.connect((remote_ip, remote_port))
 
-while True: #ciclo infinito
-    #3. Invio messaggio
+# 3. Invio messaggio
+while True:
     msg = input('>> ').strip()
-    s.sendall(msg.encode()) #per codificare (encode)
-    if msg == "end":
+    s.sendall(msg.encode())
+    if msg == 'exit':
         break
 
-#5. Chiusura del socket
-s.close #chiude la connessione
+# 4. Chiusura del socket
+s.close()
