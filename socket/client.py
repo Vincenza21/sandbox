@@ -11,10 +11,24 @@ s.connect((remote_ip, remote_port))
 
 # 3. Invio messaggio
 while True:
-    msg = input('>> ').strip()
-    s.sendall(msg.encode())
-    if msg == 'exit':
-        break
+    inviato = False
+    while inviato == False:
+        msg = input('>> ').strip()
+        if msg!='':
+            s.sendall(msg.encode())
+            inviato = True
+            if msg == 'exit':
+                break
 
-# 4. Chiusura del socket
+# 4. Ricezione messaggio
+    msg2 = s.recv(4096).strip()
+    msg2 = msg2.decode()
+    if msg2 == 'exit':
+        break
+    if msg2 == '':
+         break
+    print(f'Risposta server: {msg2}')
+
+# 5. Chiusura del socket
+print(f'Chiusura comunicazione')
 s.close()

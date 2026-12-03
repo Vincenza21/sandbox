@@ -2,7 +2,7 @@
 import socket
 
 # 1. Creazione socket
-s= socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 
 # 2. binding --> associare la socket all'IP e alla porta
 local_host = '127.0.0.1'
@@ -19,17 +19,30 @@ print(f'Attesa...')
 conn, addr = s.accept()
 ip_remote =  addr[0]
 port_remote = str(addr[1])
-print(f'Connessione da {ip_remote}:{port_remote}')
+print(f'Connessione da {ip_remote}:{port_remote}') 
 
-# 5. Ricenzione del messaggio
 while True:
-    msg = conn.recv(4096).strip()
+# 6. Ricenzione messaggio
+    msg2 = conn.recv(4096).strip()
     # in caso di connessione chiusa msg = b"", una stringa vuota
-    msg = msg.decode() # da bytes a stringa
-    if msg == 'exit':
+    msg2 = msg2.decode() # da bytes a stringa
+    if msg2 == 'exit':
         break
-    print(msg)
+    if msg2 == '':
+        break
+    print(f'Risposta client: {msg2}')
 
-# 6. Chiusura delle socket
+# 5. Invio messaggio
+    inviato = False
+    while inviato == False:
+        msg = input('>> ').strip()
+        if msg != '':
+            conn.sendall(msg.encode())
+            inviato = True
+            if msg == 'exit':
+                break
+
+# 7. Chiusura delle socket
+print(f'Chiusura comunicazione')
 conn.close()
 s.close()
